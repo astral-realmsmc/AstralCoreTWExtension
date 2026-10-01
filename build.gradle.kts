@@ -1,8 +1,8 @@
 import com.typewritermc.moduleplugin.ReleaseChannel
 
 plugins {
-    kotlin("jvm") version "2.2.10"
-    id("com.typewritermc.module-plugin") version "2.0.0"
+    kotlin("jvm") version "2.3.20"
+    id("com.typewritermc.module-plugin") version "2.2.0"
 }
 
 val astralCoreVersion: String by project
@@ -13,7 +13,7 @@ version = "1.0.0"
 repositories {
     mavenLocal()
     mavenCentral()
-    maven("https://maven.typewritermc.com/releases")
+    maven("https://maven.typewritermc.com/beta")
 
     // AstralCore lives in the private AstralRealms repository. Credentials are optional: with a
     // local `mvn install` of AstralCore, mavenLocal() above already resolves it.
@@ -64,8 +64,8 @@ typewriter {
             |entries, read Typewriter facts as placeholders and functions, and gate anything on a
             |Typewriter fact.
         """.trimMargin()
-        engineVersion = "0.9.0"
-        channel = ReleaseChannel.RELEASE
+        engineVersion = "0.9.0-beta-177"
+        channel = ReleaseChannel.BETA
 
         paper {
             dependency("AstralCore")

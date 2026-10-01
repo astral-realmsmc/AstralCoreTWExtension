@@ -90,13 +90,18 @@ or fails silently at runtime rather than at the line you wrote.
 ## Version coupling
 
 - **Do not bump Kotlin independently.** The Kotlin version is pinned by the KSP version that
-  `com.typewritermc.module-plugin` depends on: module-plugin `2.0.0` → KSP `2.2.10-2.0.2` → Kotlin
-  `2.2.10`. Check the module-plugin POM before changing either.
+  `com.typewritermc.module-plugin` depends on: module-plugin `2.2.0` → KSP `2.3.8`, built against
+  Kotlin `2.3.20`. Check the module-plugin POM before changing either.
 - AstralCore compiles to **Java 25** bytecode (class file v69). Kotlin must be new enough to read
-  it — 2.2.10 can; older versions fail with "unsupported class file major version". `jvmToolchain`
+  it — 2.2.10+ can; older versions fail with "unsupported class file major version". `jvmToolchain`
   stays at 21 (Typewriter's requirement); only the *reading* of the dependency needs the newer
   compiler.
 - `engineVersion` in `build.gradle.kts` must match the Typewriter engine running on the server.
+  Beta engines are written `0.9.0-beta-177` — **lowercase** `-beta`: the module-plugin resolves the
+  engine dependency as `engineVersion.substringBefore("-beta")` (case-sensitive), so `-BETA-` would
+  look for a non-existent `engine-paper:0.9.0-BETA-177`. Beta builds are published as plain `0.9.0`
+  to `https://maven.typewritermc.com/beta`, which also hosts module-plugin 2.1+; the `releases` repo
+  has a *different* `0.9.0`, so it must not be declared alongside `beta`.
 
 ## Gotchas
 
@@ -106,7 +111,7 @@ or fails silently at runtime rather than at the line you wrote.
   the repositories then.
 - To look up Typewriter API shapes, fetch the sources jars rather than guessing — the published docs
   lag the engine:
-  `https://maven.typewritermc.com/releases/com/typewritermc/engine-{core,paper}/<version>/engine-{core,paper}-<version>-sources.jar`
+  `https://maven.typewritermc.com/beta/com/typewritermc/engine-{core,paper}/<version>/engine-{core,paper}-<version>-sources.jar`
 - Parsed actions, requirements and expressions are cached in `AstralCoreAccess` keyed by the config
   they were written as. The cache holds the `AstralPaperPlugin` instance they were built against, so
   `clearCaches()` on shutdown is not optional — a reload must not keep a stale plugin.
