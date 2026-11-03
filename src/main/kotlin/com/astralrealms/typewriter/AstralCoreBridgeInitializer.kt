@@ -11,6 +11,8 @@ import com.astralrealms.typewriter.astral.TypewriterPlaceholder
 import com.astralrealms.typewriter.internal.AstralCoreAccess
 import com.typewritermc.core.extension.Initializable
 import com.typewritermc.core.extension.annotations.Singleton
+import com.astralrealms.typewriter.sync.AstralSyncBridge
+import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 
 /**
@@ -38,6 +40,9 @@ class AstralCoreBridgeInitializer : Initializable {
         PlatformRequirementRegistry.get<Player>().registerGlobally(REQUIREMENT_NAME, TypewriterFactRequirement::class.java)
         PlatformFunctionRegistry.get<Player>().registerGlobally(FUNCTION_NAME, TypewriterFactFunction::class.java)
         RootPlaceholderContainer.get().registerPlaceholder(TypewriterPlaceholder)
+        // Optional: astral_synced_fact and on_astral_data_loaded only work with AstralSync.
+        if (Bukkit.getPluginManager().isPluginEnabled(AstralSyncBridge.PLUGIN_NAME))
+            AstralSyncBridge.register()
 
         AstralCoreAccess.logger.info(
             "Bridged Typewriter into AstralCore: [$ACTION_NAME] action, [$REQUIREMENT_NAME] requirement, " +
@@ -50,6 +55,8 @@ class AstralCoreBridgeInitializer : Initializable {
         PlatformRequirementRegistry.get<Player>().unregister(REQUIREMENT_NAME)
         PlatformFunctionRegistry.get<Player>().unregister(FUNCTION_NAME)
         RootPlaceholderContainer.get().unregisterPlaceholder(TypewriterPlaceholder.NAMESPACE)
+        if (Bukkit.getPluginManager().isPluginEnabled(AstralSyncBridge.PLUGIN_NAME))
+            AstralSyncBridge.unregister()
 
         // Parsed actions and requirements hold the AstralCore plugin instance they were built
         // against, which must not survive into the next load.

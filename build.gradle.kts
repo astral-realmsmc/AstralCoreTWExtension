@@ -45,6 +45,8 @@ configurations.configureEach {
 dependencies {
     // The shaded AstralCore paper jar already contains core-commons, so nothing transitive is needed.
     compileOnly("com.astralrealms:core-paper:$astralCoreVersion") { isTransitive = false }
+    // Optional at runtime: astral_synced_fact / on_astral_data_loaded only use it when AstralSync is enabled.
+    compileOnly("com.astralrealms:sync:3.3-SNAPSHOT") { isTransitive = false }
 }
 
 typewriter {
