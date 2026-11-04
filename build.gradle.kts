@@ -8,7 +8,7 @@ plugins {
 val astralCoreVersion: String by project
 
 group = "com.astralrealms"
-version = "1.1.0"
+version = "1.1.1"
 
 repositories {
     mavenLocal()
@@ -47,6 +47,8 @@ dependencies {
     compileOnly("com.astralrealms:core-paper:$astralCoreVersion") { isTransitive = false }
     // Optional at runtime: astral_sync_fact / on_astral_data_loaded only use them when the plugins are enabled.
     compileOnly("com.astralrealms:sync:3.3-SNAPSHOT") { isTransitive = false }
+    // Optional at runtime: %typewriter_...% bodies that are not entries fall back to Typewriter's expansion.
+    compileOnly("me.clip:placeholderapi:2.12.3") { isTransitive = false }
     // Built for Java 25 like the servers; this extension still targets 21, it only reads one class.
     compileOnly("com.astralrealms:AstralTypewriterSync:1.0-SNAPSHOT") {
         isTransitive = false

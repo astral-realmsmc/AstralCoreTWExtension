@@ -173,6 +173,9 @@ Any Typewriter placeholder entry, addressed by id (or name) with `:`-separated a
 exposes the same placeholders through PlaceholderAPI; registering them here means they resolve
 without it, and without the round trip.
 
+Anything else, such as `%typewriter_tracked_objectives%` or `%typewriter_tracked_quest%`, is passed to
+Typewriter's own PlaceholderAPI expansion when PlaceholderAPI is enabled (empty without it).
+
 ---
 
 ## Notes

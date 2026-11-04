@@ -8,6 +8,7 @@ import com.typewritermc.engine.paper.entry.TriggerableEntry
 import com.typewritermc.engine.paper.entry.entries.ReadableFactEntry
 import com.typewritermc.engine.paper.entry.triggerFor
 import com.typewritermc.engine.paper.interaction.interactionContext
+import me.clip.placeholderapi.PlaceholderAPI
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 
@@ -46,12 +47,23 @@ object TypewriterAccess {
     /**
      * Resolves a Typewriter placeholder body for [player], the part that would follow
      * `%typewriter_` — an entry id and any `:`-separated arguments, e.g. `my_fact:remaining:10`.
+     *
+     * A body that is not an entry, such as `tracked_objectives` or `tracked_quest`, goes to
+     * Typewriter's own PlaceholderAPI expansion, which this namespace would otherwise hide.
      */
     fun placeholder(player: Player, body: String): String? {
         val parts = body.split(':')
         val id = parts.firstOrNull()?.takeIf { it.isNotEmpty() } ?: return null
-        val entry = Query.findById<PlaceholderEntry>(id) ?: Query.findByName<PlaceholderEntry>(id) ?: return null
+        val entry = Query.findById<PlaceholderEntry>(id) ?: Query.findByName<PlaceholderEntry>(id)
+            ?: return typewriterExpansion(player, body)
         return entry.parser().parse(player, parts.drop(1))
+    }
+
+    private fun typewriterExpansion(player: Player, body: String): String? {
+        if (!Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI"))
+            return null
+        val raw = "%typewriter_$body%"
+        return PlaceholderAPI.setPlaceholders(player, raw).takeIf { it != raw }
     }
 
     private fun onMain(block: () -> Unit) {
