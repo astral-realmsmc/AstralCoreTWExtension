@@ -8,7 +8,7 @@ plugins {
 val astralCoreVersion: String by project
 
 group = "com.astralrealms"
-version = "1.0.0"
+version = "1.1.0"
 
 repositories {
     mavenLocal()
@@ -45,8 +45,13 @@ configurations.configureEach {
 dependencies {
     // The shaded AstralCore paper jar already contains core-commons, so nothing transitive is needed.
     compileOnly("com.astralrealms:core-paper:$astralCoreVersion") { isTransitive = false }
-    // Optional at runtime: astral_synced_fact / on_astral_data_loaded only use it when AstralSync is enabled.
+    // Optional at runtime: astral_sync_fact / on_astral_data_loaded only use them when the plugins are enabled.
     compileOnly("com.astralrealms:sync:3.3-SNAPSHOT") { isTransitive = false }
+    // Built for Java 25 like the servers; this extension still targets 21, it only reads one class.
+    compileOnly("com.astralrealms:AstralTypewriterSync:1.0-SNAPSHOT") {
+        isTransitive = false
+        attributes { attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25) }
+    }
 }
 
 typewriter {

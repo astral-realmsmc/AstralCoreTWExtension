@@ -13,7 +13,7 @@ import com.typewritermc.engine.paper.entry.entries.EventEntry
     "fluent:person-add-20-filled",
 )
 /**
- * Fires once AstralSync has loaded and applied a joining player's data, `astral_synced_fact` values
+ * Fires once AstralSync has loaded and applied a joining player's data, `astral_sync_fact` values
  * included, so criteria on those facts see this player's real values. It fires for new players too.
  *
  * Without AstralSync on the server it never fires: use `on_player_join` there.

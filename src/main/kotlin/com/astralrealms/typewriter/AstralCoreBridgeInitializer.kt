@@ -40,7 +40,7 @@ class AstralCoreBridgeInitializer : Initializable {
         PlatformRequirementRegistry.get<Player>().registerGlobally(REQUIREMENT_NAME, TypewriterFactRequirement::class.java)
         PlatformFunctionRegistry.get<Player>().registerGlobally(FUNCTION_NAME, TypewriterFactFunction::class.java)
         RootPlaceholderContainer.get().registerPlaceholder(TypewriterPlaceholder)
-        // Optional: astral_synced_fact and on_astral_data_loaded only work with AstralSync.
+        // Optional: astral_sync_fact and on_astral_data_loaded only work with AstralSync.
         if (Bukkit.getPluginManager().isPluginEnabled(AstralSyncBridge.PLUGIN_NAME))
             AstralSyncBridge.register()
 

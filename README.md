@@ -64,21 +64,22 @@ is written exactly as in an AstralCore configuration, action properties included
 [open-menu] <if=[permission] astral.vip> vip_shop
 ```
 
-### `astral_synced_fact` — a fact that follows the player across servers
+### `astral_sync_fact` — a fact that follows the player across servers
 
-A permanent fact that AstralSync saves and loads with the rest of the player's data: set it on one
-server, read the same value on the next. Only player facts are synced (leave the group empty); every
-synced fact takes the snapshot's value on load, 0 when the snapshot does not have it. Without AstralSync
-it behaves exactly like `permanent_fact`, saved by Typewriter on that server only.
+A fact stored in the player's AstralSync data by the **AstralTypewriterSync** plugin (data key
+`astraltwr:sync_facts`, the same storage as AstralRealms' `sync_fact`): set it on one server, read the
+same value on the next. Only player facts are synced (leave the group empty). Without
+AstralTypewriterSync it reads 0 and writes are dropped (logged); a write before the player's data is
+loaded is dropped too, so set these facts from `on_astral_data_loaded` onwards.
 
 ### `on_astral_data_loaded` — the player's synced data is in
 
 An event fired once AstralSync has loaded and applied a joining player's data (new players too). Use
-it instead of `on_player_join` for anything that reads `astral_synced_fact` values: on a server switch
+it instead of `on_player_join` for anything that reads `astral_sync_fact` values: on a server switch
 they arrive a moment after the join. It never fires on a server without AstralSync.
 
-AstralSync is optional: both entries only use it when the `AstralSync` plugin is enabled when
-Typewriter loads its extensions. The adapter key is `astraltypewriter:synced_facts`.
+AstralSync and AstralTypewriterSync are optional: these entries only use them when the plugins are
+enabled when Typewriter loads its extensions.
 
 ### `astral_requirement_audience` — filter an audience
 
